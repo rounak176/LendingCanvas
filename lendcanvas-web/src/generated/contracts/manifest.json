@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.0.0",
+  "sha256": {
+    "dashboard.example.json": "7c3b07e26012eb59b2c92b70165f94831f77923c621f00a6cd4f537dd75c1776",
+    "lender-config.schema.json": "ca735b38917016ad925224dbab734f08293cd69719080ed57e219dfe29ba6394",
+    "lender.example.json": "720172e01f75cc732195601a69d7e2ee3536434e4e09a68dd38ca3c95dffcb87",
+    "platform.en-IN.json": "887c3f87656e21e179680c06a8db0817f1b91993fae474e6ea54e489e2eca063",
+    "lender-demo.en-IN.json": "551d0494f54c2e202ec4750267743c029e6582c90110ee62e187ff7757490d7b"
+  }
+}

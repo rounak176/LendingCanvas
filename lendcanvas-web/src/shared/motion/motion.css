@@ -1,0 +1,35 @@
+.scroll-reveal {
+  clip-path: inset(0);
+  transition: clip-path 600ms var(--ease-in-out);
+}
+.scroll-reveal-container[data-observed='true']:not([data-visible='true'])
+  > .scroll-reveal {
+  clip-path: inset(0 0 100% 0);
+}
+.scroll-reveal-container:focus-within > .scroll-reveal {
+  clip-path: none !important;
+  transition: none;
+}
+.preview-scene {
+  animation: preview-crossfade 200ms var(--ease-out);
+}
+@keyframes preview-crossfade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.builder-preview:has(:focus-visible) .preview-scene {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    clip-path: none !important;
+    transition: none;
+  }
+  .preview-scene {
+    animation: none;
+  }
+}

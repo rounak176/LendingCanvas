@@ -1,0 +1,15 @@
+{
+  "description": "Trusted deployment settings; never part of lender-editable configuration.",
+  "activeProvider": "bundled",
+  "bundled": {
+    "platformCatalog": "content/platform.en-IN.json",
+    "lenderCatalog": "content/lender-demo.en-IN.json"
+  },
+  "futureHttp": {
+    "enabled": false,
+    "allowedOrigin": "https://content.example",
+    "immutablePathPattern": "/bundles/{scope}/{bundleVersion}/{locale}.json",
+    "requireManifestHash": true,
+    "fallback": "same_version_validated_bundle_only"
+  }
+}

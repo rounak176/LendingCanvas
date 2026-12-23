@@ -1,0 +1,72 @@
+.reset-preview-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+.reset-preview-button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.reset-dialog {
+  margin: auto;
+  width: min(470px, calc(100% - 32px));
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  color: var(--text);
+  background: var(--panel);
+  box-shadow: 0 24px 90px #0006;
+}
+.reset-dialog::backdrop {
+  background: #090b14b8;
+  backdrop-filter: blur(5px);
+}
+.reset-dialog-mark {
+  display: inline-flex;
+  padding: 12px;
+  margin-bottom: 18px;
+  border-radius: 15px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.reset-dialog h2 {
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+.reset-dialog p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.reset-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 26px;
+}
+.chat-reset-notice {
+  margin: 14px 18px 0;
+  padding: 12px;
+  color: var(--mint);
+  background: color-mix(in srgb, var(--mint) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mint) 20%, transparent);
+  border-radius: 12px;
+  font-size: 11px;
+  line-height: 1.7;
+}
+@media (max-width: 600px) {
+  .reset-preview-button {
+    padding: 8px;
+  }
+  .reset-preview-button span {
+    display: none;
+  }
+}

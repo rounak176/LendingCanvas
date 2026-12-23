@@ -1,0 +1,71 @@
+{
+  "demoOnly": true,
+  "records": [
+    {
+      "reference": "LC-1001",
+      "applicant_name": "Aster Trading",
+      "requested_amount": 240000,
+      "status": "under_review",
+      "screening_result": "meets_initial_criteria",
+      "created_at": "2026-12-06T08:30:00+05:30",
+      "yearsOperating": 4,
+      "annualRevenue": 1800000,
+      "purpose": "working_capital"
+    },
+    {
+      "reference": "LC-1002",
+      "applicant_name": "Northstar Workshop",
+      "requested_amount": 375000,
+      "status": "submitted",
+      "screening_result": "meets_initial_criteria",
+      "created_at": "2026-12-06T07:15:00+05:30",
+      "yearsOperating": 3,
+      "annualRevenue": 2400000,
+      "purpose": "equipment"
+    },
+    {
+      "reference": "LC-1003",
+      "applicant_name": "Cedar Supply Co.",
+      "requested_amount": 125000,
+      "status": "needs_information",
+      "screening_result": "manual_review",
+      "created_at": "2026-12-05T16:40:00+05:30",
+      "yearsOperating": 1,
+      "annualRevenue": 480000,
+      "purpose": "working_capital"
+    },
+    {
+      "reference": "LC-1004",
+      "applicant_name": "Solace Textiles",
+      "requested_amount": 450000,
+      "status": "under_review",
+      "screening_result": "meets_initial_criteria",
+      "created_at": "2026-12-05T14:10:00+05:30",
+      "yearsOperating": 6,
+      "annualRevenue": 3600000,
+      "purpose": "equipment"
+    },
+    {
+      "reference": "LC-1005",
+      "applicant_name": "Maple Foods",
+      "requested_amount": 85000,
+      "status": "submitted",
+      "screening_result": "manual_review",
+      "created_at": "2026-12-05T11:20:00+05:30",
+      "yearsOperating": 0,
+      "annualRevenue": 320000,
+      "purpose": "working_capital"
+    },
+    {
+      "reference": "LC-1006",
+      "applicant_name": "Orbit Packaging",
+      "requested_amount": 180000,
+      "status": "closed",
+      "screening_result": "meets_initial_criteria",
+      "created_at": "2026-12-04T10:05:00+05:30",
+      "yearsOperating": 2,
+      "annualRevenue": 950000,
+      "purpose": "equipment"
+    }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "schemaVersion": "1.0.0",
+  "site": {
+    "slug": "demo-riverbend-credit",
+    "demoOnly": true
+  },
+  "branding": {
+    "legalName": "Riverbend Credit Demo Private Limited",
+    "displayName": "Riverbend Credit Demo",
+    "logoAssetId": "riverbendDemoLogo",
+    "theme": {
+      "palette": "navy_teal",
+      "radius": "soft",
+      "density": "comfortable"
+    },
+    "contactEmail": "support@riverbend.example"
+  },
+  "content": {
+    "defaultLocale": "en-IN",
+    "supportedLocales": [
+      "en-IN"
+    ],
+    "bundleVersion": "demo-1"
+  },
+  "products": [
+    {
+      "id": "businessLoan",
+      "type": "business_loan",
+      "nameKey": "lender.product.name",
+      "descriptionKey": "lender.product.description",
+      "currency": "INR",
+      "amount": {
+        "minimum": 50000,
+        "maximum": 500000,
+        "unit": "whole_INR"
+      }
+    }
+  ],
+  "website": {
+    "template": "business_intake_v1",
+    "navigation": [
+      {
+        "sectionId": "products",
+        "labelKey": "lender.nav.products"
+      },
+      {
+        "sectionId": "process",
+        "labelKey": "lender.nav.process"
+      },
+      {
+        "sectionId": "contact",
+        "labelKey": "lender.nav.contact"
+      }
+    ],
+    "sections": [
+      {
+        "id": "hero",
+        "type": "hero",
+        "headingKey": "lender.hero.heading",
+        "bodyKey": "lender.hero.body",
+        "ctaLabelKey": "lender.hero.cta",
+        "ctaTarget": "application"
+      },
+      {
+        "id": "products",
+        "type": "product_grid",
+        "headingKey": "lender.products.heading",
+        "productIds": [
+          "businessLoan"
+        ]
+      },
+      {
+        "id": "process",
+        "type": "process",
+        "headingKey": "lender.process.heading",
+        "items": [
+          {
+            "titleKey": "lender.process.1.title",
+            "bodyKey": "lender.process.1.body"
+          },
+          {
+            "titleKey": "lender.process.2.title",
+            "bodyKey": "lender.process.2.body"
+          },
+          {
+            "titleKey": "lender.process.3.title",
+            "bodyKey": "lender.process.3.body"
+          }
+        ]
+      },
+      {
+        "id": "faq",
+        "type": "faq",
+        "headingKey": "lender.faq.heading",
+        "items": [
+          {
+            "questionKey": "lender.faq.1.question",
+            "answerKey": "lender.faq.1.answer"
+          },
+          {
+            "questionKey": "lender.faq.2.question",
+            "answerKey": "lender.faq.2.answer"
+          }
+        ]
+      },
+      {
+        "id": "contact",
+        "type": "contact",
+        "headingKey": "lender.contact.heading",
+        "bodyKey": "lender.contact.body",
+        "emailLabelKey": "lender.contact.email"
+      },
+      {
+        "id": "disclosures",
+        "type": "disclosures",
+        "headingKey": "lender.disclosures.heading",
+        "bodyKey": "lender.disclosures.body",
+        "links": [
+          {
+            "labelKey": "lender.links.privacy",
+            "url": "https://riverbend.example/privacy"
+          },
+          {
+            "labelKey": "lender.links.grievance",
+            "url": "https://riverbend.example/grievance"
+          }
+        ]
+      }
+    ]
+  },
+  "application": {
+    "titleKey": "lender.application.title",
+    "introKey": "lender.application.intro",
+    "submitLabelKey": "lender.application.submit",
+    "confirmationKey": "lender.application.confirmation",
+    "sections": [
+      {
+        "id": "applicant",
+        "titleKey": "lender.steps.applicant",
+        "fields": [
+          {
+            "id": "fullName",
+            "type": "text",
+            "labelKey": "lender.form.fullName.label",
+            "required": true,
+            "errorKey": "lender.form.fullName.error",
+            "maxLength": 120
+          },
+          {
+            "id": "email",
+            "type": "email",
+            "labelKey": "lender.form.email.label",
+            "required": true,
+            "errorKey": "lender.form.email.error",
+            "maxLength": 254
+          },
+          {
+            "id": "mobile",
+            "type": "phone",
+            "labelKey": "lender.form.mobile.label",
+            "required": true,
+            "errorKey": "lender.form.mobile.error",
+            "country": "IN"
+          },
+          {
+            "id": "city",
+            "type": "text",
+            "labelKey": "lender.form.city.label",
+            "required": true,
+            "errorKey": "lender.form.city.error",
+            "maxLength": 80
+          }
+        ]
+      },
+      {
+        "id": "business",
+        "titleKey": "lender.steps.business",
+        "fields": [
+          {
+            "id": "businessType",
+            "type": "select",
+            "labelKey": "lender.form.businessType.label",
+            "required": true,
+            "errorKey": "lender.form.businessType.error",
+            "options": [
+              {
+                "value": "sole_proprietor",
+                "labelKey": "lender.options.soleProprietor"
+              },
+              {
+                "value": "private_limited",
+                "labelKey": "lender.options.privateLimited"
+              }
+            ]
+          },
+          {
+            "id": "registrationNumber",
+            "type": "text",
+            "labelKey": "lender.form.registrationNumber.label",
+            "required": true,
+            "errorKey": "lender.form.registrationNumber.error",
+            "maxLength": 80,
+            "visibleWhen": {
+              "fieldId": "businessType",
+              "operator": "eq",
+              "value": "private_limited"
+            }
+          },
+          {
+            "id": "yearsOperating",
+            "type": "number",
+            "labelKey": "lender.form.yearsOperating.label",
+            "required": true,
+            "errorKey": "lender.form.yearsOperating.error",
+            "minimum": 0,
+            "maximum": 100,
+            "unit": "years"
+          },
+          {
+            "id": "annualRevenue",
+            "type": "currency",
+            "labelKey": "lender.form.annualRevenue.label",
+            "required": true,
+            "errorKey": "lender.form.annualRevenue.error",
+            "minimum": 0,
+            "maximum": 1000000000,
+            "unit": "INR"
+          }
+        ]
+      },
+      {
+        "id": "loan",
+        "titleKey": "lender.steps.loan",
+        "fields": [
+          {
+            "id": "requestedAmount",
+            "type": "currency",
+            "labelKey": "lender.form.requestedAmount.label",
+            "required": true,
+            "errorKey": "lender.form.requestedAmount.error",
+            "minimum": 50000,
+            "maximum": 500000,
+            "unit": "INR"
+          },
+          {
+            "id": "purpose",
+            "type": "select",
+            "labelKey": "lender.form.purpose.label",
+            "required": true,
+            "errorKey": "lender.form.purpose.error",
+            "options": [
+              {
+                "value": "working_capital",
+                "labelKey": "lender.options.workingCapital"
+              },
+              {
+                "value": "equipment",
+                "labelKey": "lender.options.equipment"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "titleKey": "lender.steps.consent",
+        "fields": [
+          {
+            "id": "processingConsent",
+            "type": "consent",
+            "labelKey": "lender.form.processingConsent.label",
+            "required": true,
+            "errorKey": "lender.form.processingConsent.error",
+            "mustBeTrue": true,
+            "noticeKey": "lender.privacy.summary",
+            "noticeUrl": "https://riverbend.example/privacy"
+          }
+        ]
+      }
+    ]
+  },
+  "eligibility": {
+    "mode": "all",
+    "passOutcome": "meets_initial_criteria",
+    "failOutcome": "manual_review",
+    "missingOutcome": "manual_review",
+    "noticeKey": "lender.eligibility.notice",
+    "rules": [
+      {
+        "id": "operatingHistory",
+        "fieldId": "yearsOperating",
+        "operator": "gte",
+        "value": 1,
+        "failureReasonKey": "lender.eligibility.operatingHistory"
+      },
+      {
+        "id": "minimumRevenue",
+        "fieldId": "annualRevenue",
+        "operator": "gte",
+        "value": 600000,
+        "failureReasonKey": "lender.eligibility.minimumRevenue"
+      }
+    ]
+  },
+  "dashboard": {
+    "columns": [
+      "reference",
+      "applicant_name",
+      "requested_amount",
+      "status",
+      "screening_result",
+      "created_at"
+    ],
+    "filters": [
+      "status",
+      "screening_result",
+      "created_at"
+    ],
+    "metrics": [
+      "total_applications",
+      "pending_review",
+      "requested_amount_total"
+    ],
+    "detailSections": [
+      "answers",
+      "screening",
+      "notes",
+      "history",
+      "appointments"
+    ],
+    "actions": [
+      "request_information",
+      "add_note",
+      "change_status",
+      "schedule_meeting"
+    ],
+    "pageSize": 25
+  },
+  "appointments": {
+    "enabled": true,
+    "mode": "request",
+    "timeZone": "Asia/Kolkata",
+    "durationMinutes": 30,
+    "minimumNoticeHours": 24,
+    "officeDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "officeHours": {
+      "start": "10:00",
+      "end": "17:00"
+    },
+    "requestLabelKey": "lender.appointments.request",
+    "disclaimerKey": "lender.appointments.disclaimer"
+  },
+  "notifications": {
+    "subscriptions": [
+      {
+        "event": "application.submitted",
+        "enabled": true,
+        "templateId": "application_submitted_v1"
+      },
+      {
+        "event": "application.information_requested",
+        "enabled": true,
+        "templateId": "application_information_requested_v1"
+      },
+      {
+        "event": "application.status_changed",
+        "enabled": true,
+        "templateId": "application_status_changed_v1"
+      },
+      {
+        "event": "appointment.requested",
+        "enabled": true,
+        "templateId": "appointment_requested_v1"
+      },
+      {
+        "event": "appointment.confirmed",
+        "enabled": true,
+        "templateId": "appointment_confirmed_v1"
+      },
+      {
+        "event": "appointment.reminder",
+        "enabled": true,
+        "templateId": "appointment_reminder_v1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "chapters": [
+    {
+      "id": "setup",
+      "icon": "conversation",
+      "titleKey": "platform.tour.setup.title",
+      "bodyKey": "platform.tour.setup.body",
+      "detailKey": "platform.tour.setup.detail",
+      "altKey": "platform.tour.setup.alt",
+      "view": "chat",
+      "poster": "/media/demos/setup-poster.jpg",
+      "film": "/media/demos/setup.gif",
+      "tags": ["platform.tour.tag.intent", "platform.tour.tag.confirm"]
+    },
+    {
+      "id": "borrower",
+      "icon": "website",
+      "titleKey": "platform.tour.borrower.title",
+      "bodyKey": "platform.tour.borrower.body",
+      "detailKey": "platform.tour.borrower.detail",
+      "altKey": "platform.tour.borrower.alt",
+      "view": "application",
+      "poster": "/media/demos/borrower-poster.jpg",
+      "film": "/media/demos/borrower.gif",
+      "tags": ["platform.tour.tag.form", "platform.tour.tag.progress"]
+    },
+    {
+      "id": "review",
+      "icon": "dashboard",
+      "titleKey": "platform.tour.review.title",
+      "bodyKey": "platform.tour.review.body",
+      "detailKey": "platform.tour.review.detail",
+      "altKey": "platform.tour.review.alt",
+      "view": "dashboard",
+      "poster": "/media/demos/review-poster.jpg",
+      "film": "/media/demos/review.gif",
+      "tags": ["platform.tour.tag.pipeline", "platform.tour.tag.snapshot"]
+    }
+  ]
+}

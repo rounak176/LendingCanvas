@@ -1,0 +1,673 @@
+.product-tour {
+  max-width: 1380px;
+  margin: auto;
+}
+.tour-hero {
+  text-align: center;
+  padding: 35px 0 0;
+  overflow: hidden;
+}
+.tour-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent-text);
+  font:
+    10px 'IBM Plex Mono',
+    monospace;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+.tour-kicker > span {
+  width: 5px;
+  height: 5px;
+  background: var(--mint);
+  border-radius: 50%;
+}
+.tour-hero h1 {
+  font-size: clamp(44px, 6.3vw, 88px);
+  line-height: 1.06;
+  letter-spacing: -4px;
+  margin: 26px 0;
+}
+.tour-hero h1 em {
+  display: block;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  color: var(--accent);
+}
+.tour-hero > p {
+  max-width: 500px;
+  margin: auto;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.tour-hero-actions {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: center;
+  margin: 28px 0 0;
+}
+.tour-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 11px;
+}
+.tour-orbit {
+  position: relative;
+  height: auto;
+  aspect-ratio: 2.1;
+  max-width: 930px;
+  margin: 16px auto 0;
+  perspective: 1400px;
+}
+.tour-orbit-ring {
+  position: absolute;
+  inset: 40% 0 -35%;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--accent) 12%, transparent),
+    transparent 65%
+  );
+  transform: rotateX(66deg);
+  box-shadow:
+    0 0 0 18px color-mix(in srgb, var(--accent) 3%, transparent),
+    0 0 0 40px color-mix(in srgb, var(--accent) 2%, transparent);
+}
+.orbit-card {
+  position: absolute;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  box-shadow: 0 20px 45px #00000030;
+}
+.orbit-card-front {
+  width: 53%;
+  left: 23.5%;
+  top: 48px;
+  transform: rotateX(10deg);
+  z-index: 2;
+}
+.orbit-card-left {
+  width: 37%;
+  left: 2%;
+  top: 100px;
+  transform: rotateY(20deg) rotateZ(-7deg) scale(0.94);
+  opacity: 0.6;
+}
+.orbit-card-right {
+  width: 37%;
+  right: 2%;
+  top: 100px;
+  transform: rotateY(-20deg) rotateZ(7deg) scale(0.94);
+  opacity: 0.6;
+}
+.orbit-label {
+  position: absolute;
+  bottom: 9px;
+  left: 0;
+  right: 0;
+  color: var(--accent-text);
+  font:
+    9px 'IBM Plex Mono',
+    monospace;
+  letter-spacing: 2px;
+}
+.tour-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  text-align: left;
+  border-top: 1px solid var(--border);
+  padding: 23px 0;
+  margin-top: 25px;
+}
+.tour-controls p {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 10px;
+}
+.tour-controls p svg {
+  color: var(--amber);
+  flex-shrink: 0;
+}
+.tour-controls button {
+  flex-shrink: 0;
+}
+.creation-story {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.7fr) minmax(0, 1.3fr);
+  gap: 48px;
+  padding: 35px 0;
+  position: relative;
+  border-top: 1px solid var(--border);
+}
+.story-chapter {
+  min-height: 70svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  padding: 60px 0;
+  scroll-margin-top: 90px;
+}
+.story-step {
+  color: var(--accent);
+  font:
+    11px 'IBM Plex Mono',
+    monospace;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+.story-chapter h2 {
+  font-size: clamp(29px, 3.3vw, 48px);
+  letter-spacing: -1.8px;
+  max-width: 390px;
+}
+.story-chapter > p {
+  margin-top: 22px;
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 12px;
+  max-width: 370px;
+}
+.story-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 22px 0 8px;
+}
+.story-tags span {
+  border: 1px solid var(--border);
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 9px;
+  color: var(--accent-text);
+}
+.story-next {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 38px;
+  font:
+    9px 'IBM Plex Mono',
+    monospace;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.story-visual {
+  position: sticky;
+  top: 30px;
+  align-self: start;
+  padding: 55px 0 25px;
+  min-width: 0;
+}
+.story-scene-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mint);
+  font-size: 10px;
+  margin: 0 5px 18px;
+}
+.story-scene-label .numeric {
+  margin-left: auto;
+  color: var(--muted);
+}
+.story-screen {
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: 17px;
+  overflow: hidden;
+  background: var(--panel);
+  box-shadow: 0 20px 70px #00000024;
+  transform-style: preserve-3d;
+}
+.story-window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  background: var(--panel-raised);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font:
+    8px 'IBM Plex Mono',
+    monospace;
+}
+.story-window-bar > span:first-child {
+  display: flex;
+  gap: 5px;
+}
+.story-window-bar i {
+  display: block;
+  height: 5px;
+  width: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.55;
+}
+.story-image-stack {
+  position: relative;
+  aspect-ratio: 864/608;
+}
+.story-image-stack img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 250ms var(--ease-out);
+}
+.story-image-stack img[data-active='true'] {
+  opacity: 1;
+}
+.story-progress {
+  height: 2px;
+  background: var(--border);
+  overflow: hidden;
+  margin-top: 28px;
+  border-radius: 3px;
+}
+.story-progress > span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--accent);
+}
+.story-caption {
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--muted);
+  padding: 17px 2px;
+  min-height: 70px;
+}
+.story-index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px 0;
+}
+.story-index a {
+  display: flex;
+  align-items: start;
+  gap: 7px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 9px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.story-index a[aria-current] {
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+.tour-gallery {
+  border-top: 1px solid var(--border);
+  padding: 70px 0;
+}
+.tour-section-heading h2 {
+  font-size: clamp(29px, 3.3vw, 45px);
+  letter-spacing: -1.5px;
+  margin: 16px 0;
+}
+.tour-section-heading p {
+  color: var(--muted);
+  font-size: 12px;
+  max-width: 580px;
+  line-height: 1.9;
+}
+.film-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 35px;
+}
+.film-grid > .scroll-reveal-container,
+.film-grid > .scroll-reveal-container > .scroll-reveal {
+  height: 100%;
+}
+.project-film {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 20px;
+  overflow: hidden;
+  height: 100%;
+}
+.film-screen {
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  background: #10121a;
+}
+.film-screen img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.film-badge {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  padding: 3px 6px;
+  background: #10121ae6;
+  border: 1px solid #ffffff20;
+  color: #d2c2ff;
+  border-radius: 6px;
+  font:
+    8px 'IBM Plex Mono',
+    monospace;
+}
+.film-play {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: #141720ed;
+  color: #d2c2ff;
+  border: 1px solid #ffffff30;
+  border-radius: 10px;
+}
+.film-description {
+  padding: 23px 19px;
+}
+.film-description > svg {
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.film-description h3 {
+  font-size: 19px;
+  letter-spacing: -0.4px;
+}
+.film-description > p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+  margin: 14px 0;
+  min-height: 80px;
+}
+.film-description .text-button {
+  font-size: 10px;
+}
+.film-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+  padding-top: 17px;
+}
+.film-downloads a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  text-decoration: none;
+  color: var(--muted);
+}
+.tour-finish {
+  text-align: center;
+  padding: 70px 20px 45px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 30px;
+}
+.tour-finish h2 {
+  font-size: clamp(33px, 4vw, 57px);
+  letter-spacing: -2px;
+  max-width: 650px;
+  margin: 20px auto 30px;
+}
+.tour-finish p {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 660px;
+  margin: 25px auto 0;
+}
+.tour-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  color: var(--accent-text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 7px 11px;
+  font-size: 10px;
+}
+.builder-heading-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  gap: 12px;
+}
+.builder-heading-actions .builder-session-label {
+  max-width: 240px;
+}
+.product-tour[data-motion='off'] .story-image-stack img {
+  transition: none;
+}
+.product-tour[data-motion='off'] .orbit-card {
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .film-play:hover {
+    border-color: var(--accent);
+  }
+  .tour-shortcut:hover {
+    background: var(--panel-raised);
+  }
+}
+@media (max-width: 1100px) {
+  .creation-story {
+    gap: 24px;
+    grid-template-columns: minmax(190px, 0.7fr) minmax(0, 1.3fr);
+  }
+  .film-grid {
+    grid-template-columns: 1fr;
+  }
+  .project-film {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+  }
+  .film-screen {
+    align-self: center;
+    border-bottom: 0;
+  }
+  .film-description > p {
+    min-height: 0;
+  }
+  .orbit-card-front {
+    top: 40px;
+  }
+  .orbit-card-left,
+  .orbit-card-right {
+    top: 85px;
+  }
+}
+@media (max-width: 767px) {
+  .tour-hero {
+    padding-top: 12px;
+  }
+  .tour-hero h1 {
+    font-size: clamp(41px, 9vw, 65px);
+    letter-spacing: -2px;
+  }
+  .tour-hero > p {
+    font-size: 12px;
+  }
+  .tour-orbit {
+    aspect-ratio: 1.6;
+    margin-top: 28px;
+  }
+  .orbit-card-front {
+    width: 65%;
+    left: 17.5%;
+    top: 25px;
+  }
+  .orbit-card-left,
+  .orbit-card-right {
+    top: 60px;
+  }
+  .orbit-label {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .tour-controls {
+    align-items: start;
+    gap: 15px;
+  }
+  .tour-controls button {
+    font-size: 9px;
+    padding: 9px;
+  }
+  .tour-controls p {
+    font-size: 9px;
+    align-items: start;
+  }
+  .creation-story {
+    display: block;
+    padding-top: 0;
+  }
+  .story-visual {
+    top: 10px;
+    padding: 16px 0;
+    position: static;
+    background: var(--background);
+    z-index: 1;
+  }
+  .story-index {
+    gap: 12px;
+  }
+  .story-index a {
+    font-size: 10px;
+  }
+  .story-caption {
+    min-height: 0;
+  }
+  .story-screen {
+    transform: none !important;
+  }
+  .creation-story {
+    display: flex;
+    flex-direction: column;
+  }
+  .story-visual {
+    order: -1;
+    position: static;
+  }
+  .story-chapters {
+    display: block;
+  }
+  .story-chapter {
+    min-height: 0;
+    padding: 35px 0;
+    border-top: 1px solid var(--border);
+  }
+  .story-chapter h2 {
+    font-size: 30px;
+  }
+  .story-chapter > p {
+    margin-top: 16px;
+  }
+  .story-step {
+    margin-bottom: 17px;
+  }
+  .story-next {
+    margin-top: 20px;
+  }
+  .tour-gallery {
+    padding: 45px 0;
+  }
+  .project-film {
+    display: block;
+  }
+  .film-screen {
+    border-bottom: 1px solid var(--border);
+  }
+  .film-description {
+    padding: 22px;
+  }
+  .tour-finish {
+    padding: 45px 20px 30px;
+  }
+  .tour-finish h2 {
+    font-size: 36px;
+  }
+  .tour-shortcut span {
+    display: none;
+  }
+  .tour-shortcut {
+    padding: 8px;
+  }
+  .builder-heading-actions {
+    align-items: start;
+    margin-top: 15px;
+  }
+  .builder-heading-actions .builder-session-label {
+    margin-top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-image-stack img {
+    transition: none;
+  }
+  .story-screen,
+  .orbit-card {
+    transform: none !important;
+  }
+}
+
+.story-mobile-poster {
+  display: none;
+}
+@media (max-width: 767px) {
+  .story-mobile-poster {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin: 20px 0 12px;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .product-tour[data-motion='on'] .tour-orbit {
+    animation: orbit-scroll linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+  @keyframes orbit-scroll {
+    from {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-28px) scale(0.96);
+      opacity: 0.35;
+    }
+  }
+}
+:root:has(:focus-visible) .story-image-stack img {
+  transition: none;
+}

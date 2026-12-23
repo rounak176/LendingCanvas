@@ -1,0 +1,1326 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lendcanvas:lender-config:1.0.0",
+  "title": "LendCanvasLenderConfiguration",
+  "description": "Tenant-editable presentation and intake configuration; server authority stays outside this payload.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "site",
+    "branding",
+    "content",
+    "products",
+    "website",
+    "application",
+    "eligibility",
+    "dashboard",
+    "appointments",
+    "notifications"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slug",
+        "demoOnly"
+      ],
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "minLength": 3,
+          "maxLength": 63
+        },
+        "demoOnly": {
+          "type": "boolean"
+        }
+      }
+    },
+    "branding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "legalName",
+        "displayName",
+        "logoAssetId",
+        "theme",
+        "contactEmail"
+      ],
+      "properties": {
+        "legalName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "logoAssetId": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+        },
+        "theme": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "palette",
+            "radius",
+            "density"
+          ],
+          "properties": {
+            "palette": {
+              "enum": [
+                "navy_teal",
+                "indigo_slate"
+              ]
+            },
+            "radius": {
+              "enum": [
+                "soft",
+                "square"
+              ]
+            },
+            "density": {
+              "enum": [
+                "comfortable",
+                "compact"
+              ]
+            }
+          }
+        },
+        "contactEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "defaultLocale",
+        "supportedLocales",
+        "bundleVersion"
+      ],
+      "properties": {
+        "defaultLocale": {
+          "const": "en-IN"
+        },
+        "supportedLocales": {
+          "type": "array",
+          "items": {
+            "const": "en-IN"
+          },
+          "minItems": 1,
+          "maxItems": 1,
+          "uniqueItems": true
+        },
+        "bundleVersion": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$"
+        }
+      }
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/product"
+      },
+      "minItems": 1,
+      "maxItems": 1
+    },
+    "website": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template",
+        "navigation",
+        "sections"
+      ],
+      "properties": {
+        "template": {
+          "const": "business_intake_v1"
+        },
+        "navigation": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sectionId",
+              "labelKey"
+            ],
+            "properties": {
+              "sectionId": {
+                "type": "string",
+                "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+              },
+              "labelKey": {
+                "$ref": "#/$defs/contentKey"
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/section"
+          },
+          "minItems": 6,
+          "maxItems": 6
+        }
+      }
+    },
+    "application": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "titleKey",
+        "introKey",
+        "submitLabelKey",
+        "confirmationKey",
+        "sections"
+      ],
+      "properties": {
+        "titleKey": {
+          "$ref": "#/$defs/contentKey"
+        },
+        "introKey": {
+          "$ref": "#/$defs/contentKey"
+        },
+        "submitLabelKey": {
+          "$ref": "#/$defs/contentKey"
+        },
+        "confirmationKey": {
+          "$ref": "#/$defs/contentKey"
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/formSection"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      }
+    },
+    "eligibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "passOutcome",
+        "failOutcome",
+        "missingOutcome",
+        "noticeKey",
+        "rules"
+      ],
+      "properties": {
+        "mode": {
+          "const": "all"
+        },
+        "passOutcome": {
+          "const": "meets_initial_criteria"
+        },
+        "failOutcome": {
+          "const": "manual_review"
+        },
+        "missingOutcome": {
+          "const": "manual_review"
+        },
+        "noticeKey": {
+          "$ref": "#/$defs/contentKey"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rule"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        }
+      }
+    },
+    "dashboard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "columns",
+        "filters",
+        "metrics",
+        "detailSections",
+        "actions",
+        "pageSize"
+      ],
+      "properties": {
+        "columns": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "reference",
+              "applicant_name",
+              "requested_amount",
+              "status",
+              "screening_result",
+              "created_at"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true
+        },
+        "filters": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "status",
+              "screening_result",
+              "created_at"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "total_applications",
+              "pending_review",
+              "requested_amount_total"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "detailSections": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "answers",
+              "screening",
+              "notes",
+              "history",
+              "appointments"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 5,
+          "uniqueItems": true
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "request_information",
+              "add_note",
+              "change_status",
+              "schedule_meeting"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 4,
+          "uniqueItems": true
+        },
+        "pageSize": {
+          "enum": [
+            10,
+            25,
+            50
+          ]
+        }
+      }
+    },
+    "appointments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "mode",
+        "timeZone",
+        "durationMinutes",
+        "minimumNoticeHours",
+        "officeDays",
+        "officeHours",
+        "requestLabelKey",
+        "disclaimerKey"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "mode": {
+          "const": "request"
+        },
+        "timeZone": {
+          "const": "Asia/Kolkata"
+        },
+        "durationMinutes": {
+          "enum": [
+            15,
+            30,
+            45,
+            60
+          ]
+        },
+        "minimumNoticeHours": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 168
+        },
+        "officeDays": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "minItems": 1,
+          "maxItems": 7,
+          "uniqueItems": true
+        },
+        "officeHours": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "start",
+            "end"
+          ],
+          "properties": {
+            "start": {
+              "type": "string",
+              "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$"
+            },
+            "end": {
+              "type": "string",
+              "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$"
+            }
+          }
+        },
+        "requestLabelKey": {
+          "$ref": "#/$defs/contentKey"
+        },
+        "disclaimerKey": {
+          "$ref": "#/$defs/contentKey"
+        }
+      }
+    },
+    "notifications": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "subscriptions"
+      ],
+      "properties": {
+        "subscriptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/subscription"
+          },
+          "minItems": 0,
+          "maxItems": 6
+        }
+      }
+    }
+  },
+  "$defs": {
+    "contentKey": {
+      "type": "string",
+      "pattern": "^(platform|lender)\\.[A-Za-z][A-Za-z0-9_.]*$",
+      "maxLength": 160
+    },
+    "httpsUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://",
+      "maxLength": 2048
+    },
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "labelKey"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+        },
+        "labelKey": {
+          "$ref": "#/$defs/contentKey"
+        }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fieldId",
+        "operator",
+        "value"
+      ],
+      "properties": {
+        "fieldId": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+        },
+        "operator": {
+          "const": "eq"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+        }
+      }
+    },
+    "field": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "labelKey",
+            "required",
+            "errorKey",
+            "maxLength"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+            },
+            "labelKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "errorKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "helpKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "visibleWhen": {
+              "$ref": "#/$defs/condition"
+            },
+            "type": {
+              "const": "text"
+            },
+            "maxLength": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "labelKey",
+            "required",
+            "errorKey",
+            "maxLength"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+            },
+            "labelKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "errorKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "helpKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "visibleWhen": {
+              "$ref": "#/$defs/condition"
+            },
+            "type": {
+              "const": "email"
+            },
+            "maxLength": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 254
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "labelKey",
+            "required",
+            "errorKey",
+            "country"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+            },
+            "labelKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "errorKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "helpKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "visibleWhen": {
+              "$ref": "#/$defs/condition"
+            },
+            "type": {
+              "const": "phone"
+            },
+            "country": {
+              "const": "IN"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "labelKey",
+            "required",
+            "errorKey",
+            "minimum",
+            "maximum",
+            "unit"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+            },
+            "labelKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "errorKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "helpKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "visibleWhen": {
+              "$ref": "#/$defs/condition"
+            },
+            "type": {
+              "const": "number"
+            },
+            "minimum": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "maximum": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "unit": {
+              "enum": [
+                "years",
+                "count"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "labelKey",
+            "required",
+            "errorKey",
+            "minimum",
+            "maximum",
+            "unit"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+            },
+            "labelKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "errorKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "helpKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "visibleWhen": {
+              "$ref": "#/$defs/condition"
+            },
+            "type": {
+              "const": "currency"
+            },
+            "minimum": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "maximum": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "unit": {
+              "const": "INR"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "labelKey",
+            "required",
+            "errorKey",
+            "options"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+            },
+            "labelKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "errorKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "helpKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "visibleWhen": {
+              "$ref": "#/$defs/condition"
+            },
+            "type": {
+              "const": "select"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/option"
+              },
+              "minItems": 2,
+              "maxItems": 20
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "labelKey",
+            "required",
+            "errorKey",
+            "maxLength"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+            },
+            "labelKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "errorKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "helpKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "visibleWhen": {
+              "$ref": "#/$defs/condition"
+            },
+            "type": {
+              "const": "textarea"
+            },
+            "maxLength": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2000
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "labelKey",
+            "required",
+            "errorKey",
+            "mustBeTrue",
+            "noticeKey",
+            "noticeUrl"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+            },
+            "labelKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "errorKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "helpKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "visibleWhen": {
+              "$ref": "#/$defs/condition"
+            },
+            "type": {
+              "const": "consent"
+            },
+            "mustBeTrue": {
+              "const": true
+            },
+            "noticeKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "noticeUrl": {
+              "$ref": "#/$defs/httpsUrl"
+            }
+          }
+        }
+      ]
+    },
+    "formSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "titleKey",
+        "fields"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "applicant",
+            "business",
+            "loan",
+            "consent"
+          ]
+        },
+        "titleKey": {
+          "$ref": "#/$defs/contentKey"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        }
+      }
+    },
+    "section": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "headingKey",
+            "bodyKey",
+            "ctaLabelKey",
+            "ctaTarget"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+            },
+            "type": {
+              "const": "hero"
+            },
+            "headingKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "bodyKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "ctaLabelKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "ctaTarget": {
+              "const": "application"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "headingKey",
+            "productIds"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+            },
+            "type": {
+              "const": "product_grid"
+            },
+            "headingKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "productIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+              },
+              "minItems": 1,
+              "maxItems": 1,
+              "uniqueItems": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "headingKey",
+            "items"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+            },
+            "type": {
+              "const": "process"
+            },
+            "headingKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "titleKey",
+                  "bodyKey"
+                ],
+                "properties": {
+                  "titleKey": {
+                    "$ref": "#/$defs/contentKey"
+                  },
+                  "bodyKey": {
+                    "$ref": "#/$defs/contentKey"
+                  }
+                }
+              },
+              "minItems": 1,
+              "maxItems": 6
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "headingKey",
+            "items"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+            },
+            "type": {
+              "const": "faq"
+            },
+            "headingKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "questionKey",
+                  "answerKey"
+                ],
+                "properties": {
+                  "questionKey": {
+                    "$ref": "#/$defs/contentKey"
+                  },
+                  "answerKey": {
+                    "$ref": "#/$defs/contentKey"
+                  }
+                }
+              },
+              "minItems": 1,
+              "maxItems": 8
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "headingKey",
+            "bodyKey",
+            "emailLabelKey"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+            },
+            "type": {
+              "const": "contact"
+            },
+            "headingKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "bodyKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "emailLabelKey": {
+              "$ref": "#/$defs/contentKey"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "headingKey",
+            "bodyKey",
+            "links"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+            },
+            "type": {
+              "const": "disclosures"
+            },
+            "headingKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "bodyKey": {
+              "$ref": "#/$defs/contentKey"
+            },
+            "links": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "labelKey",
+                  "url"
+                ],
+                "properties": {
+                  "labelKey": {
+                    "$ref": "#/$defs/contentKey"
+                  },
+                  "url": {
+                    "$ref": "#/$defs/httpsUrl"
+                  }
+                }
+              },
+              "minItems": 1,
+              "maxItems": 6
+            }
+          }
+        }
+      ]
+    },
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "nameKey",
+        "descriptionKey",
+        "currency",
+        "amount"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+        },
+        "type": {
+          "const": "business_loan"
+        },
+        "nameKey": {
+          "$ref": "#/$defs/contentKey"
+        },
+        "descriptionKey": {
+          "$ref": "#/$defs/contentKey"
+        },
+        "currency": {
+          "const": "INR"
+        },
+        "amount": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "minimum",
+            "maximum",
+            "unit"
+          ],
+          "properties": {
+            "minimum": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000000
+            },
+            "maximum": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000000
+            },
+            "unit": {
+              "const": "whole_INR"
+            }
+          }
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "fieldId",
+        "operator",
+        "value",
+        "failureReasonKey"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+        },
+        "fieldId": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9_]{0,63}$"
+        },
+        "operator": {
+          "enum": [
+            "gte",
+            "lte"
+          ]
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "failureReasonKey": {
+          "$ref": "#/$defs/contentKey"
+        }
+      }
+    },
+    "subscription": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "event",
+            "enabled",
+            "templateId"
+          ],
+          "properties": {
+            "event": {
+              "const": "application.submitted"
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "templateId": {
+              "const": "application_submitted_v1"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "event",
+            "enabled",
+            "templateId"
+          ],
+          "properties": {
+            "event": {
+              "const": "application.information_requested"
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "templateId": {
+              "const": "application_information_requested_v1"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "event",
+            "enabled",
+            "templateId"
+          ],
+          "properties": {
+            "event": {
+              "const": "application.status_changed"
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "templateId": {
+              "const": "application_status_changed_v1"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "event",
+            "enabled",
+            "templateId"
+          ],
+          "properties": {
+            "event": {
+              "const": "appointment.requested"
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "templateId": {
+              "const": "appointment_requested_v1"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "event",
+            "enabled",
+            "templateId"
+          ],
+          "properties": {
+            "event": {
+              "const": "appointment.confirmed"
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "templateId": {
+              "const": "appointment_confirmed_v1"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "event",
+            "enabled",
+            "templateId"
+          ],
+          "properties": {
+            "event": {
+              "const": "appointment.reminder"
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "templateId": {
+              "const": "appointment_reminder_v1"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

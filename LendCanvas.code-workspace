@@ -1,0 +1,6 @@
+{
+  "folders": [
+    { "name": "Web", "path": "lendcanvas-web" },
+    { "name": "Backend", "path": "lendcanvas-backend" }
+  ]
+}

@@ -1,0 +1,63 @@
+.palette-choices {
+  padding: 15px 18px;
+  border-top: 1px solid var(--border);
+}
+.palette-choices h3 {
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+.palette-choices > p {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+.palette-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.palette-choice-grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--input-surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.palette-choice-grid button[aria-pressed='true'] {
+  opacity: 1;
+  border-color: var(--accent);
+}
+.palette-choice-grid button:disabled {
+  cursor: default;
+}
+.palette-choice-grid strong {
+  font-size: 10px;
+}
+.palette-choice-grid small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  color: var(--muted);
+}
+.palette-swatches {
+  display: flex;
+  overflow: hidden;
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid #ffffff20;
+}
+.palette-swatches > span {
+  flex: 1;
+}
+.proposal-comparison .palette-swatches {
+  margin-top: 9px;
+  height: 22px;
+}
